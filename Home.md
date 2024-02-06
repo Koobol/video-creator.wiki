@@ -1,3 +1,2 @@
-# Home
-* See the [VideoCreator Element Reference]() for information on the `VideoCreator` element.
-* See the [VideoSrc Reference]() for information on the `VideoSrc` class.
+* See the [VideoCreator Element Reference](https://github.com/Koobol/video-creator/wiki/VideoCreator-Element-Reference) for information on the `VideoCreator` element.
+* See the [VideoSrc Reference](https://github.com/Koobol/video-creator/wiki/VideoSrc-Reference) for information on the `VideoSrc` class.
