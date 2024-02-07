@@ -1,5 +1,5 @@
 ## Overview
-This class is the default export from "video-creator/render", and is used for creating the frames of video and handing them over to a `VideoCreator`.
+This class is the default export from `"video-creator/render"`, and is used for creating the frames of video and handing them over to a `VideoCreator`.
 
 
 
