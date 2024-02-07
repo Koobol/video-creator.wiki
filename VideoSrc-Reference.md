@@ -60,7 +60,7 @@ this.getImage(src)
 ```
 
 #### Parameters
-* `src` - a string or `URL` for where to get the image
+* `src` - A string or `URL` for where to get the image.
 
 #### Return Value
 A `Promise` that resolves to an `ImageBitmap`
@@ -79,9 +79,9 @@ this.getVideo(src, start, end)
 ```
 
 #### Parameters
-* `src` - a string or `URL` for where to get the video
-* `start` - (optional) - where to start the video clip from, in seconds
-* `end` - (optional) - where to end the video clip at, in seconds
+* `src` - A string or `URL` for where to get the video.
+* `start` - (optional) - Where to start the video clip from, in seconds.
+* `end` - (optional) - Where to end the video clip at, in seconds.
 
 #### Return Value
 A `Promise` that resolves to a [`Video`](#video) object.
@@ -101,8 +101,8 @@ this.playSound(src, startAt)
 ```
 
 #### Parameters
-* `src` - the string or `URL` for where to get the sound
-* `startAt` (optional) - where to start playing the audio from, in seconds
+* `src` - The string or `URL` for where to get the sound.
+* `startAt` (optional) - Where to start playing the audio from, in seconds.
 
 #### Return Value
 A `symbol` that can be used to reference the sound later with other methods.
@@ -117,7 +117,7 @@ this.stopSound(sound)
 ```
 
 #### Parameters
-* sound - the symbol representing the sound that was returned by `playSound()`
+* sound - The symbol representing the sound that was returned by `playSound()`.
 
 
 
@@ -133,7 +133,7 @@ VideoSrc.render(oneTime)
 ```
 
 #### Parameters
-* oneTime (optional) - a boolean for whether or not to only render one request, can be used to have higher control over when the worker can accept requests, defaults to `false`
+* oneTime (optional) - A boolean for whether or not to only render one request, can be used to have higher control over when the worker can accept requests, defaults to `false`.
 
 #### Return Value
 A `Promise` that resolves once it's done rendering.
@@ -147,13 +147,13 @@ These classes aren't a part of the `VideoSrc` class, but are used by it.
 An object containing a video that was obtained with [`VideoSrc#getVideo()`](#getvideo).
 
 #### Properties
-* `frame` - the current frame of video as a number, changing it will pause the video
-* `currentTime` - the current time of video in seconds, changing it will pause the video
-* `playing` (read only) - whether or not the video is playing as a boolean
-* `currentFrame` (read only) - an `ImageBitmap` representing the current frame of video, can be used to draw the video onto the canvas
-* `width` (read only) - the width of the video
-* `height` (read only) - the height of the video
+* `frame` - The current frame of video as a number, changing it will pause the video.
+* `currentTime` - The current time of video in seconds, changing it will pause the video.
+* `playing` (read only) - Whether or not the video is playing as a boolean.
+* `currentFrame` (read only) - An `ImageBitmap` representing the current frame of video, can be used to draw the video onto the canvas.
+* `width` (read only) - The width of the video.
+* `height` (read only) - The height of the video.
 
 #### Methods
-* `play()` - will start updating the video's `currentFrame` and play the video's audio
-* `pause()` - will stop updating the video's `currentFrame` and pause the video's audio
+* `play()` - Will start updating the video's `currentFrame` and play the video's audio.
+* `pause()` - Will stop updating the video's `currentFrame` and pause the video's audio.
