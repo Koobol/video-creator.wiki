@@ -52,6 +52,18 @@ Can be accessed through the `controls` property. This property will give the eff
 * `"download"` - Only the download button and progress bar will be shown.
 
 
+### `muted`
+If this attribute is present, the video will be muted.
+
+Can be accessed through the `muted` property. Will also be changed according to the value of the [`volume`](#volume) property.
+
+
+### `autoplay`
+If this attribute is present, the video will start playing when rendered.
+
+Can be accessed through the `autoplay` property.
+
+
 
 ## Methods
 
@@ -123,6 +135,60 @@ generateVideo(consuming)
 A `Promise` that resolves to a `Blob` containing the video file.
 
 
+### `getFrames()`
+Get the specified frames of video.
+
+If a large amount of frames are requested, it may take a while for all of them to be cloned.
+
+#### Syntax
+```
+getFrames()
+getFrames(start)
+getFrames(start, end)
+```
+
+#### Parameters
+* `start` (optional) - Where to start getting the frames from, in seconds. Defaults to 0.
+* `end` (optional) - Where to stop getting the frames from, in seconds. Defaults to the end of the video.
+
+#### Return Value
+An array of `ImageBitmap`s.
+
+
+### `getAudio()`
+Get the specified audio from the video.
+
+#### Syntax
+```
+getAudio()
+getAudio(start)
+getAudio(start, end)
+```
+
+#### Parameters
+* `start` (optional) - Where to start getting the audio from, in seconds. Defaults to 0.
+* `end` (optional) - Where to stop getting the audio from, in seconds. Defaults to the end of the video.
+
+#### Return Value
+An `AudioBuffer`.
+
+
+### `captureStream()`
+Capture a stream of the `VideoCreator`'s state.
+
+#### Syntax
+```
+captureStream()
+captureStream(frameRequestRate)
+```
+
+#### Parameters
+* `frameRequestRate` (optional) - The rate at which to record the visual portion of the video. If not specified, the stream will be updated whenever a new frame is displayed.
+
+#### Return Value
+A `MediaStream`.
+
+
 
 ## Properties
 All of a `VideoCreator`'s properties, minus the ones for controlling attributes.
@@ -154,6 +220,14 @@ The current time of the video, in seconds.
 
 ### `length`
 How long the video is, in seconds. Is read only.
+
+
+### `volume`
+The volume of the video, with 0 being muted and 1 being normal volume. Cannot be set to less than 0.
+
+Will be 1 by default, unless the video is [muted](#muted) in which case it will be 0.
+
+Changing the [`muted`](#muted) attribute will change this property, and vice versa.
 
 
 
