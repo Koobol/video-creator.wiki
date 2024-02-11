@@ -97,12 +97,16 @@ Play the requested sound, starting at the current frame of the video.
 #### Syntax
 ```
 this.playSound(src)
+this.playSound(src, options)
 this.playSound(src, startAt)
 ```
 
 #### Parameters
 * `src` - The string or `URL` for where to get the sound.
-* `startAt` (optional) - Where to start playing the audio from, in seconds.
+* `options` (optional)
+  * `startAt` (optional) - Where to start playing the audio from, in seconds.
+  * `volume` (optional) - The initial volume of the sound, with 1 being normal and 0 being muted.
+* `startAt` (optional) - Where to start playing the audio from, in seconds. This syntax is mostly around for backwards compatibility.
 
 #### Return Value
 A `symbol` that can be used to reference the sound later with other methods.
@@ -117,7 +121,20 @@ this.stopSound(sound)
 ```
 
 #### Parameters
-* sound - The symbol representing the sound that was returned by `playSound()`.
+* sound - The symbol representing the sound that was returned by [`playSound()`](#playsound).
+
+
+### `changeVolume()`
+Change the volume of the requested sound.
+
+#### Syntax
+```
+this.changeVolume(sound, volume)
+```
+
+#### Parameters
+* `sound` - The symbol representing the sound that was returned by [`playSound()`](#playsound).
+* `volume` - The new volume with 1 being normal and 0 being muted.
 
 
 
@@ -153,6 +170,7 @@ An object containing a video that was obtained with [`VideoSrc#getVideo()`](#get
 * `currentFrame` (read only) - An `ImageBitmap` representing the current frame of video, can be used to draw the video onto the canvas.
 * `width` (read only) - The width of the video.
 * `height` (read only) - The height of the video.
+* `volume` - The volume of the video, with 1 being normal and 0 being muted.
 
 #### Methods
 * `play()` - Will start updating the video's `currentFrame` and play the video's audio.
