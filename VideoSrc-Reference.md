@@ -56,7 +56,7 @@ Fetches the image from the requested `src`, and outputs it as an `ImageBitmap` w
 
 #### Syntax
 ```
-this.getImage(src)
+getImage(src)
 ```
 
 #### Parameters
@@ -73,9 +73,9 @@ WARNING: In its current state `getVideo` is very slow, so it is recommended to n
 
 #### Syntax
 ```
-this.getVideo(src)
-this.getVideo(src, start)
-this.getVideo(src, start, end)
+getVideo(src)
+getVideo(src, start)
+getVideo(src, start, end)
 ```
 
 #### Parameters
@@ -96,9 +96,9 @@ Play the requested sound, starting at the current frame of the video.
 
 #### Syntax
 ```
-this.playSound(src)
-this.playSound(src, options)
-this.playSound(src, startAt)
+playSound(src)
+playSound(src, options)
+playSound(src, startAt)
 ```
 
 #### Parameters
@@ -117,7 +117,7 @@ Stop the requested sound.
 
 #### Syntax
 ```
-this.stopSound(sound)
+stopSound(sound)
 ```
 
 #### Parameters
@@ -129,7 +129,7 @@ Change the volume of the requested sound.
 
 #### Syntax
 ```
-this.changeVolume(sound, volume)
+changeVolume(sound, volume)
 ```
 
 #### Parameters
