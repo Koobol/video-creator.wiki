@@ -11,7 +11,7 @@ The `src` attribute can be set to declare the file to use to generate the video.
 
 The `src` attribute can also be accessed through the `src` property on the `VideoCreator` object. Setting the `src` property to `null` will also remove the attribute.
 
-Whenever `src` is set or changed the `VideoCreator` will automatically call [`render()`](#render) with the new value. If removed, will automatically call [`reset()`](#reset) and set [`worker`](#worker) to `null`.
+Whenever `src` is set or changed the `VideoCreator` will automatically call [`render()`](#render) with the new value. If removed, will automatically call [`reset(true)`](#reset).
 
 
 ### `width`
@@ -19,7 +19,7 @@ Defines the width of the generated video in pixels. Will default to `300`.
 
 Can be accessed through the `width` property. This property will give the effective value, not the attribute's actual value.
 
-If changed while `VideoCreator` is not in `"waiting"` [`state`](#state), will automatically call [`render()`](#render)
+If changed while `VideoCreator` is not in `"waiting"` [`state`](#state), will automatically call [`render()`](#render).
 
 
 ### `height`
@@ -27,11 +27,15 @@ Defines the width of the generated video in pixels. Will default to `150`.
 
 Can be accessed through the `height` property. This property will give the effective value, not the attribute's actual value.
 
+If changed while `VideoCreator` is not in `"waiting"` [`state`](#state), will automatically call [`render()`](#render).
+
 
 ### `framerate`
 Defines the frame rate of the video in frames per second. Will default to `30`.
 
 Can be accessed through the `frameRate` property. This property will give the effective value, not the attribute's actual value.
+
+If changed while `VideoCreator` is not in `"waiting"` [`state`](#state), will automatically call [`render()`](#render).
 
 
 ### `type`
@@ -48,7 +52,7 @@ Can be accessed through the `controls` property. This property will give the eff
 #### Values
 * `"none"` - No controls will be shown, default if attribute doesn't exist.
 * `"all"` - All controls will be shown, default if invalid value is given.
-* `"play"` - Only the play button and search bar will be shown.
+* `"play"` - Only the play button, search bar, and chunk control will be shown.
 * `"download"` - Only the download button and progress bar will be shown.
 
 
@@ -56,12 +60,6 @@ Can be accessed through the `controls` property. This property will give the eff
 If this attribute is present, the video will be muted.
 
 Can be accessed through the `muted` property. Will also be changed according to the value of the [`volume`](#volume) property.
-
-
-### `autoplay`
-If this attribute is present, the video will start playing when rendered.
-
-Can be accessed through the `autoplay` property.
 
 
 
@@ -75,32 +73,42 @@ Will put video in `"rendering"` [`state`](#state).
 
 If video is already rendering or rendered, will automatically call [`reset()`](#reset).
 
+If [`generating`](#generating) is true, will do nothing.
+
 #### Syntax
 ```
 render()
 render(worker)
+render(options)
 ```
 
 #### Parameters
 * `worker` (optional) - The `Worker` to be used to render the video. If specified the [`worker`](#worker) attribute will be updated to the new value. If specified while the `VideoCreator` has an `src` attribute, `src` will be automatically removed. If not specified, will use the current [`worker`](#worker). Will throw an error if not specified and [`worker`](#worker) is `null`.
+* `options` (optional)
+  * `worker` (optional) - Same as worker parameter above.
+  * `chunk` (optional) - The chunk to render. Defaults to the current chunk (see [`chunk`](#chunk)). If chunk that is out of range is given, will render closest in range chunk, though [`chunk`](#chunk) will still show the invalid value.
 
 #### Return Value
-A `Promise` that resolves when the video is done rendering and [`state`](#state) is `"rendered"`, or rendering is aborted due to a call to [`reset()`](#reset).
+A `Promise` that resolves when the video is done rendering and [`state`](#state) is `"rendered"`, or rendering is aborted due to a call to [`reset()`](#reset). The `Promise` will resolve to either a `boolean` representing whether or not the [max pixel limit](https://github.com/Koobol/video-creator/wiki/VideoSrc-Reference#maxPixels) was exceeded while rendering, or `null` if the rendering was aborted due to a call to [`reset()`](#reset).
 
 
 ### `reset()`
 Will reset the video to the `waiting` [`state`](#state) and abort any rendering.
 
-Will NOT set [`worker`](#worker) to null.
+If [`generating`](#generating) is true, will do nothing.
 
 #### Syntax
 ```
 reset()
+reset(complete)
 ```
+
+#### Parameters
+* `complete` - If `true` will set [`worker`](#worker) to `null`.
 
 
 ### `play()`
-Will play the video, and go back to beginning if video is at the end.
+Will play the video. If called when the video isn't rendered, will start playing when rendering is complete. Once the video has reached the end of the current chunk, will automatically render the next chunk if any. If at the end of the last chunk, will go back to the beginning of the first chunk.
 
 #### Syntax
 ```
@@ -118,18 +126,16 @@ pause()
 
 
 ### `generateVideo()`
-Generate a video file from the loaded video. Will throw an error if [`state`](#state) isn't `"rendered"`.
+Generate a video file from the loaded video. Will throw an error if [`worker`](#worker) is `null`.
+
+Most functions on the `VideoCreator` will be unusable until the generation is complete.
 
 If unable to keep up with the video's frame rate, will send a warning to the console and raise the [`"slowframerate"`](#slowframerate) event.
 
 #### Syntax
 ```
 generateVideo()
-generateVideo(consuming)
 ```
-
-#### Parameters
-* `consuming` - Whether or not to consume the generated video. If `true`, will set [`state`](#state) to `waiting`, make a progress bar appear, and greatly increase performance. Defaults to `false`.
 
 #### Return Value
 A `Promise` that resolves to a `Blob` containing the video file.
@@ -197,6 +203,7 @@ All of a `VideoCreator`'s properties, minus the ones for controlling attributes.
 ### `worker`
 The worker currently being used by the `VideoCreator`. Will be `null` if it doesn't have one yet. Is read only.
 
+
 ### `state`
 The state of the `VideoCreator`'s rendering. Is read only.
 
@@ -206,20 +213,32 @@ The state of the `VideoCreator`'s rendering. Is read only.
 * `"rendered"` - The `VideoCreator` has rendered a video.
 
 
+### `generating`
+Whether or not the `VideoCreator` is currently generating a video file due to [`generateVideo()`](#generatevideo). Is read only.
+
+
 ### `playing`
 A boolean for whether or not the video is playing. Is read only.
 
 
 ### `frame`
-A number for what frame number the video is on.
+A `number` for what frame number the video's current chunk is on. If changed, will call [`pause()`](#pause).
 
 
 ### `currentTime`
-The current time of the video, in seconds.
+The current time of the video's current chunk, in seconds. If changed, will call [`pause()`](#pause).
+
+
+### `chunk`
+The currently rendered chunk. Is read only.
 
 
 ### `length`
-How long the video is, in seconds. Is read only.
+How long the current chunk is, in seconds. Is read only.
+
+
+### `chunks`
+How many chunks there are. If a video is not currently loaded, will be `null`. Is read only.
 
 
 ### `volume`
@@ -242,6 +261,9 @@ Fired when [`render()`](#render) is called and [`state`](#state) is set to `"ren
 ### `"rendered"`
 Fired when [`render()`](#render) is resolved and [`state`](#state) is set to `"rendered"`.
 
+#### Event
+A `RenderedEvent`, which contains whether or not the rendering was cut short due to the [max pixel limit]([max pixel limit](https://github.com/Koobol/video-creator/wiki/VideoSrc-Reference#maxPixels) was exceeded in its `maxPixelsExceeded` property.
+
 
 ### `"reset"`
 Fired when [`reset()`](#reset) is called.
@@ -249,9 +271,6 @@ Fired when [`reset()`](#reset) is called.
 
 ### `"generating"`
 Fired when [`generateVideo()`](#generatevideo) is called.
-
-#### Event
-A `GeneratingEvent`, which contains whether or not the `consuming` was set to true on [`generateVideo()`](#generatevideo) in its `consuming` property.
 
 
 ### `"generated"`
@@ -266,11 +285,11 @@ Fired when while [`generateVideo()`](#generatevideo) has been called, the browse
 
 
 ### `"play"`
-Fired when [`play()`](#play) has been called and playing is set to `true`.
+Fired when [`play()`](#play) has been called and [`playing`](#playing) is set to `true`.
 
 
 ### `"pause"`
-Fired when [`pause()`](#pause) has been called and playing is set to `false`.
+Fired when [`pause()`](#pause) has been called and [`playing`](#playing) is set to `false`.
 
 
 ### `"seeking"`
