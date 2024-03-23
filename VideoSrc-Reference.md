@@ -5,39 +5,34 @@ This class is meant to be extended with your own. You will then define chunks wi
 
 
 
-## Properties
+## Extended Methods
+These methods are meant to be extended by the user.
+
+If any of them are asynchronous, rendering will pause and wait for them to resolve.
 
 
-### `canvas`
-This read only property contains an `OffscreenCanvas` which can be drawn on to create frames of video.
-
-The size of the canvas is the requested size of video and generally shouldn't be changed. However, changing the size won't break the video, and instead the video frames will be resized to fit exactly in the video frame.
+## `beforeAnything()`
+This method will be called when an entirely new video is generated and a new `VideoSrc` instance is created.
 
 
-### `width`
-This read only property contains the width of the [`canvas`](#canvas).
-
-### `height`
-This read only property contains the height of the [`canvas`](#canvas).
+## `beforeSetup()`
+This method will be called before every [video chunk's setup](#definechunk).
 
 
-### `frame`
-This read only property contains the frame number that the video is on.
+## `afterSetup()`
+This method will be called after every [video chunk's setup](#definechunk).
 
 
-### `currentTime`
-
-This read only property contains the current time of the video, in seconds.
-
-
-### `frameRate`
-This read only property contains the frame rate that the video is being rendered at, and can be used in order to calculate how far to move things in between frames.
+## `beforeDraw()`
+This method will be called before every frame of every [video chunk](#definechunk), right before the video chunk's draw function is called.
 
 
-### `maxPixels`
-The maximum amount of pixels that can be in one chunk at a time. If exceeded, will cut the rendering of the chunk short, log a warning to the console, and notify the main thread. Defaults to `1e9`.
+## `afterDraw()`
+This method will be called after every frame of every [video chunk](#definechunk), right after the video chunk's draw function is called but before the frame is saved and the canvas is cleared.
 
-Increasing the max pixel limit should be done with caution, as when single chunks are rendered with too much data the browser breaks really bad really fast.
+
+## `afterRendered()`
+This method will be called every time after a [video chunk](#definechunk) is done rendering and the information is about to be sent to the `VideoCreator`.
 
 
 
@@ -105,6 +100,47 @@ playSound(src, options)
 
 #### Return Value
 A [`Sound`](#sound) object representing the sound.
+
+
+
+## Properties
+
+
+### `canvas`
+This read only property contains an `OffscreenCanvas` which can be drawn on to create frames of video.
+
+The size of the canvas is the requested size of video and generally shouldn't be changed. However, changing the size won't break the video, and instead the video frames will be resized to fit exactly in the video frame.
+
+
+### `width`
+This read only property contains the width of the [`canvas`](#canvas).
+
+
+### `height`
+This read only property contains the height of the [`canvas`](#canvas).
+
+
+### `data`
+This read only property contains data sent from the main thread through [`VideoCreator#data`](https://github.com/Koobol/video-creator/wiki/VideoCreator-Element-Reference#data).
+
+
+### `frame`
+This read only property contains the frame number that the video is on.
+
+
+### `currentTime`
+
+This read only property contains the current time of the video, in seconds.
+
+
+### `frameRate`
+This read only property contains the frame rate that the video is being rendered at, and can be used in order to calculate how far to move things in between frames.
+
+
+### `maxPixels`
+The maximum amount of pixels that can be in one chunk at a time. If exceeded, will cut the rendering of the chunk short, log a warning to the console, and notify the main thread. Defaults to `1e9`.
+
+Increasing the max pixel limit should be done with caution, as when single chunks are rendered with too much data the browser breaks really bad really fast.
 
 
 
