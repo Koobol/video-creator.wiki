@@ -11,27 +11,27 @@ These methods are meant to be extended by the user.
 If any of them are asynchronous, rendering will pause and wait for them to resolve.
 
 
-## `beforeAnything()`
+### `beforeAnything()`
 This method will be called when an entirely new video is generated and a new `VideoSrc` instance is created.
 
 
-## `beforeSetup()`
+### `beforeSetup()`
 This method will be called before every [video chunk's setup](#definechunk).
 
 
-## `afterSetup()`
+### `afterSetup()`
 This method will be called after every [video chunk's setup](#definechunk).
 
 
-## `beforeDraw()`
+### `beforeDraw()`
 This method will be called before every frame of every [video chunk](#definechunk), right before the video chunk's draw function is called.
 
 
-## `afterDraw()`
+### `afterDraw()`
 This method will be called after every frame of every [video chunk](#definechunk), right after the video chunk's draw function is called but before the frame is saved and the canvas is cleared.
 
 
-## `afterRendered()`
+### `afterRendered()`
 This method will be called every time after a [video chunk](#definechunk) is done rendering and the information is about to be sent to the `VideoCreator`.
 
 
