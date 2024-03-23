@@ -249,6 +249,14 @@ Will be 1 by default, unless the video is [muted](#muted) in which case it will 
 Changing the [`muted`](#muted) attribute will change this property, and vice versa.
 
 
+### `data`
+Data that will be sent to the rendering code. Will be accessible in the rendering thread through [`VideoSrc#data`](https://github.com/Koobol/video-creator/wiki/VideoSrc-Reference#data). Defaults to `undefined`.
+
+If you set this property to an object, the `VideoCreator` actually only stores a clone of that object. So, if you change a property on the object you set it to the value of this property won't change. Getting it also only returns a clone of the internally stored object.
+
+Changing this property will automatically re-render the video with the new value.
+
+
 
 ## Events
 Unless otherwise specified, all events are generic `Event` objects.
