@@ -121,7 +121,7 @@ This read only property contains the height of the [`canvas`](#canvas).
 
 
 ### `data`
-This read only property contains data sent from the main thread through [`VideoCreator#data`](https://github.com/Koobol/video-creator/wiki/VideoCreator-Element-Reference#data).
+Data sent from the main thread through [`VideoCreator#data`](https://github.com/Koobol/video-creator/wiki/VideoCreator-Element-Reference#data).
 
 
 ### `frame`
